@@ -35,7 +35,7 @@ const MOBINFO = [
 /* C(wood, stone, fibre, food, bone, iron, ember oil, heartwood, herbs) */
 const C = (w = 0, s = 0, f = 0, fo = 0, b = 0, i = 0, e = 0, h = 0, hb = 0) => [w, s, f, fo, b, i, e, hb, h];
 const BASE = [
-  { n: 'Hearth', room: 0, fx: ['1 night of fire, campfires hold 9 wood', '2 nights, heals 1½, campfires hold 12', '3 nights, heals 2½, campfires hold 15', '4 nights, heals 3½, campfires hold 18'], cost: [C(4), C(10, 12, 0, 0, 6), C(12, 22, 0, 0, 16, 10), C(15, 30, 0, 0, 24, 34, 14, 1)] , base: 'Cold ashes: no fire, vines come in, campfires hold 6 wood' },
+  { n: 'Hearth', room: 0, fx: ['1 night of fire, campfires shine 10% wider', '2 nights, heals 1½, campfires 20% wider', '3 nights, heals 2½, campfires 30% wider', '4 nights, heals 3½, campfires 40% wider'], cost: [C(4), C(10, 12, 0, 0, 6), C(12, 22, 0, 0, 16, 10), C(15, 30, 0, 0, 24, 34, 14, 1)] , base: 'Cold ashes: no fire, vines come in' },
   { n: 'Bed', room: 0, fx: ['3 energy a day', '4 energy', '5 energy', '6 energy, always wake rested'], cost: [C(5, 0, 5), C(13, 0, 16, 0, 4), C(18, 0, 24, 0, 12, 6), C(26, 0, 40, 0, 16, 22, 6, 1)], base: 'Cold floor: 2 energy a day' },
   { n: 'Workbench', room: 0, fx: ['Forge tier 1 gear', 'Forge tier 2 gear', 'Forge tier 3 gear', 'Forge tier 4 gear'], cost: [C(8, 5), C(14, 14, 0, 0, 6), C(14, 21, 0, 0, 18, 12), C(18, 27, 0, 0, 26, 40, 10, 1)], base: 'Bare rock: no forging' },
   { n: 'Door', room: 0, fx: ['Blocks ½ heart of night damage', 'Blocks 1', 'Blocks 1½', 'Blocks all 2, vines stay outside'], cost: [C(8), C(17, 8, 0, 0, 6), C(22, 9, 0, 0, 18, 8), C(30, 15, 0, 0, 20, 30, 8, 1)], base: 'Open hole: 2 hearts lost on a night without fire' },
@@ -68,7 +68,7 @@ const ROOMS = [
 /* ---- magic ---- */
 const PT = ['Beginner', 'Adept', 'Master', 'Ancient'];
 const SPELLS = [
-  [['Spark', 4, 'A quick bolt of fire.'], ['Bone Splinter', 5, 'Goes through two enemies.'], ['Frost Nip', 5, 'Slows an enemy for 3 seconds.'], ['Gust', 6, 'Blows enemies and vines back.'], ['Stone Skin', 8, 'Stops the next hit.'], ['Mend', 9, 'Heals ½ heart.'], ['Ember Kiss', 6, 'Lights a campfire from far away.']],
+  [['Spark', 4, 'A quick bolt of fire.'], ['Bone Splinter', 5, 'Goes through two enemies.'], ['Frost Nip', 5, 'Slows an enemy for 3 seconds.'], ['Zap', 5, 'Jumps to two more enemies.'], ['Gust', 6, 'Blows enemies and vines back.'], ['Stone Skin', 8, 'Stops the next hit.'], ['Mend', 9, 'Heals ½ heart.'], ['Ember Kiss', 6, 'Lights a campfire from far away.']],
   [['Fireball', 14, 'Explodes on impact.'], ['Frost Ring', 12, 'Freezes everything around you.'], ['Chain Lightning', 15, 'Jumps between 4 enemies.'], ['Raise Skull', 16, 'A skull fights for you for 15 seconds.'], ['Turn Vine', 14, 'One vine fights on your side.'], ['Blink', 10, 'Jump through a wall of thorns.']],
   [['Wall of Fire', 24, 'Nothing gets past it.'], ['Blizzard', 26, 'Slows and hurts a whole clearing.'], ['Soul Lantern', 20, 'A floating light for 30 seconds.'], ['Time Slip', 28, 'Everything but you slows down.'], ['Bone Giant', 34, 'Big, dumb, on your side.']],
   [['Small Sun', 50, 'Full daylight for 12 seconds.'], ['Green Silence', 45, 'All vines fall asleep.'], ['Storm Crown', 45, 'Lightning circles your head.'], ['The Last Word', 60, 'Every small monster in your light falls.']],
@@ -82,7 +82,7 @@ const CLASSES = [
   { id: 'bone', n: 'Bonecaller', w: 'Staff or scythe', start: '+1 Wits, +1 Grit, Bone Splinter', tag: 'Never fights alone. The dead help.', br: ['Army', 'Marrow', 'Grave'],
     pass: ['A small skull always follows you', 'Every 10th kill heals ½ heart', 'Kills by your skulls give double mana', 'Lich: your first fall each trip does not count'],
     tree: [[['Second skull', 'Two skulls at once'], ['Marrow drink', 'Potions heal ½ heart more'], ['Grave dust', 'Your hits slow enemies']], [['Skull archer', 'One skull shoots'], ['Bone armour', '+½ heart per skull'], ['Open grave', 'Fallen enemies trap others']], [['Dig up', '15% of kills join you'], ['Blood price', 'Out of mana? Cast with health'], ['Cold hands', 'Slowed enemies take 25% more']], [['Bone hound', 'A fast skeleton dog'], ['Thick skull', 'The first hit of a fight does nothing'], ['Whisper', 'You hear mimics and ambushes']], [['Bone bomb', 'Skulls explode when they fall'], ['Soul jar', '+1 potion on your belt'], ['Dread', 'Small monsters run from you']], [['Old friend', 'A bone giant walks with you'], ['Half dead', 'Fall, then fight on for 20 s'], ['Mass grave', 'Hands grab everyone in your light']]] },
-  { id: 'storm', n: 'Stormblade', w: 'Blade', start: '+2 Might, Gust', tag: 'Up close and fast. Magic in the steel.', br: ['Blade', 'Storm', 'Step'],
+  { id: 'storm', n: 'Stormblade', w: 'Blade', start: '+2 Might, Zap', tag: 'Up close and fast. Magic in the steel.', br: ['Blade', 'Storm', 'Step'],
     pass: ['Every hit gives 1 mana', 'A spell makes your next hit 50% stronger', 'Critical hits from 18 on the d20', 'Every 10th hit calls down lightning'],
     tree: [[['Wide swing', '+20% reach'], ['Static', 'Every 5th hit zaps'], ['Quick feet', 'Two dodges in a row']], [['Counter', 'Block late for triple damage'], ['Conductor', 'Lightning jumps to 2 more'], ['Dash cut', 'Dodging hurts enemies']], [['Heavy hand', 'Hold to charge a hit'], ['Overload', 'Criticals give 3 mana'], ['Tailwind', 'Kills make you faster, up to 25%']], [['Return', 'Hit seeds and spells back'], ['Lit blade', 'Your weapon gives light'], ['Air step', 'Dodge over water and gaps']], [['Executioner', 'Under 20% health, they fall'], ['Thunderclap', 'Charged hits stun a ring'], ['Afterimage', 'Your shadow hits too']], [['Hundred cuts', 'A critical doubles attack speed for 3 s'], ['Eye of the storm', 'Lightning circles you'], ['Lightning step', 'Every dodge is a Blink']]] },
   { id: 'moon', n: 'Moonwarden', w: 'Bow', start: '+2 Agility, Frost Nip', tag: 'Frost and moonlight from far away.', br: ['Arrow', 'Frost', 'Moon'],
@@ -103,7 +103,7 @@ const CHARMS = [
 ];
 const NPCS = [
   ['Old Marrow, gravedigger', 'Level 2', 'Small', 'Find his lost shovel on a side path.', 'You may keep it: dig up buried loot'],
-  ['Pim, the lamp boy', 'Level 3', 'Medium', 'Walk him home through the Lamp Cellar without letting his candle die.', 'Moves into your cave, all campfires hold 3 more wood'],
+  ['Pim, the lamp boy', 'Level 3', 'Medium', 'Walk him home through the Lamp Cellar without letting his candle die.', 'Moves into your cave, every campfire starts with 2 wood in it'],
   ['Sister Nettle, herb witch', 'Level 4', 'Small', 'Bring 12 herbs, picked while no fire is near.', 'Potion recipe, and a herb patch in your garden'],
   ['The Toad Broker', 'Level 5', 'Medium', 'Win his hat back at the Floating Market.', 'Opens a shop, new stock every 3 days'],
   ['Hanne of the choir', 'Level 6', 'Large', 'Find three lost singers in the Sunken Chapel. One of them is lying.', 'Epic charm, and music in your cave'],
@@ -112,19 +112,24 @@ const NPCS = [
   ['The Green Child', 'Level 11', 'Large', 'Enter the Garden Below. Help it, or end it.', 'Your choice changes the ending and unlocks a secret fifth class'],
 ];
 const FUN = [['Night market', 18, 'Trade loot with creatures who do not ask questions.'], ['Dice den', 16, 'Bet materials against a skeleton. It cheats. So can you.'], ['Ghost fishing', 16, 'Fish by lantern light. Not everything you catch is a fish.'], ['Vault run', 12, 'A room full of loot, one minute of light.'], ['Root slide', 12, 'A fast ride down, grab what you can.'], ['Mushroom drums', 12, 'Repeat the rhythm, wake the glowcaps.'], ['Wizard’s riddle room', 8, 'Light the braziers in the right order for a page.'], ['Giant’s kitchen', 6, 'You are very small. Steal dinner.']];
+/* third value: true = chosen by the player, now part of the plan */
 const IDEAS = [
-  ['Spells that mix', 'Fire on oil explodes, frost on water makes a bridge, lightning in a puddle hits everyone. Players love finding these themselves.'],
-  ['A monster that remembers you', 'The one that beats you gets a name, grows, and wears your lost loot. Hunt it down to get everything back.'],
+  ['Spells that mix', 'Fire burns oil, frost turns puddles into ice, lightning loves water.', true],
+  ['A named monster in every level', 'It has a name from the start. Path boards and people tell you what it is and what it fears.', true],
   ['The dare dial', 'Before a level you add curses, such as shorter light or faster vines. Every curse means better loot.'],
   ['The green learns', 'Use one spell too often and vines grow resistant to it. You keep trying new builds.'],
-  ['Campfire stories', 'Resting can start a tiny D&D scene with a choice and a d20 roll. Some give gifts, some start trouble.'],
+  ['Campfire stories', 'Small scenes at the fire with a choice and a d20 roll. They also tell the story of the level.', true],
   ['Blood moon', 'Every 7th game day the night is longer, monsters are stronger and drops are doubled. Sleep through it or dare it.'],
-  ['The last ember', 'At 0% flame time slows for 3 seconds. One perfect dodge gives a spark back. Great escape stories.'],
+  ['The last ember', 'At 0% flame time slows down. One perfect dodge brings a spark back.', true],
   ['People move in', 'Everyone you help gets a spot in your cave, chats, argues and gives small jobs. The bare cave becomes a home.'],
-  ['A pet that evolves', 'The moth-cat changes with what you feed it: a fighter, a lantern or a thief.'],
-  ['One shared dungeon a week', 'Everyone gets the same level and the same gear. Compare your run with friends. No streaks to lose.'],
+  ['Pets from seeds', 'Bosses and shops give seeds. Some grow into pets, some into skins.', true],
+  ['Group raids', 'A shared dungeon every week that you beat together with friends.', true],
 ];
 const REGROW = [['0 to 25%', 'Calm', 'No monsters. Walk, gather, fish, visit people.', '30%'], ['25 to 60%', 'Creeping', 'Vines are back, a few small monsters.', '60%'], ['60 to 99%', 'Wild', 'Like the first time, without the boss.', '100%'], ['100%', 'Overgrown', 'A Vine Champion has moved into the empty boss place.', '150%, and 1 Heartwood']];
 const TIERGATE = ['No boss needed', 'Beat the Hollow Stag', 'Beat the Bell Toad', 'Beat the Faceless King, plus 1 Heartwood each'];
 const xpNeed = l => Math.round(20 * Math.pow(l, 1.6) / 5) * 5; /* from level l to l+1 */
 if (typeof module !== 'undefined') module.exports = { MAT, MOB, RAR, LV, CHAPTERS, MOBINFO, BASE, GEAR, ROOMS, TIERGATE, xpNeed, FUN, CLASSES, SPELLS, CHARMS };
+/* spells that mix: what, how, effect */
+const MIXES = [['Burning oil', 'Fire on an oil puddle', 'Burns 7 seconds and hurts everyone who stands in it, you too. Vines hate it.'], ['Ice floor', 'Frost on a water puddle', 'Freezes who stands in it. The next hit shatters for double damage.'], ['Storm puddle', 'Lightning on a water puddle', 'Hits and stuns everyone in or near the water.'], ['Steam cloud', 'Fire on an ice floor', 'Monsters cannot see you for 3 seconds.']];
+/* seeds: kind, where from, grows into */
+const SEEDS = [['Pet seeds', 'Always from a boss. Some at the Night market.', 'Moth-cat, ember toad, bone puppy, little owl-thing'], ['Skin seeds', 'Always from a named monster. More in the store.', 'Lantern Coat, Ferryman Cloak, Petal Hood'], ['Raid seeds', 'Only from group raids.', 'Rare pets and skins that show you were there']];
