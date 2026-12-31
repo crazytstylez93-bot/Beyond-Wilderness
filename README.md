@@ -2,7 +2,7 @@
 
 A dark cave-building survival game. The wilderness is alive and only fears light.
 
-The real game is not built yet. The plan (version 4) is in `docs/`:
+The real game is not built yet. The plan (version 5) is in `docs/`:
 
 - `docs/index.html`: the full plan. Open it in a browser.
 - `docs/plan-data.js`: every number in the plan (costs, monsters, loot, XP).

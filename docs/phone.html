@@ -6,14 +6,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#05080a;color:#f0e7d2;color-scheme:dark;overflow:hidden;font:500 17px/1.4 "Alegreya Sans","Trebuchet MS",sans-serif;overscroll-behavior:none}
-#stage{position:fixed;inset:0;margin:auto;height:100vh;height:100dvh;width:min(100vw,62vh);width:min(100vw,62dvh);overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden}
 #game{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
 #home{position:absolute;inset:0;overflow-y:auto;background:linear-gradient(rgba(5,8,12,.35),rgba(5,8,12,.55) 34%,rgba(5,8,12,.94) 60%);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
-#home[hidden]{display:none}h1{font:600 clamp(44px,15vw,62px)/.95 "Grenze Gotisch",Georgia,serif;margin:0;text-align:center;text-shadow:0 3px 0 #05080a,0 0 22px rgba(255,138,76,.45)}
+#home>*{width:100%;max-width:520px;margin-inline:auto}#home[hidden],#turn[hidden]{display:none}h1{font:600 clamp(44px,15vw,62px)/.95 "Grenze Gotisch",Georgia,serif;margin:0;text-align:center;text-shadow:0 3px 0 #05080a,0 0 22px rgba(255,138,76,.45)}
 p{margin:0;text-align:center}#row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 #row button{padding:3px;border:3px solid #33564b;border-radius:10px;background:#0b1b18;cursor:pointer;min-height:44px}#row button[aria-pressed=true]{border-color:#ff8a4c}#row canvas{display:block;width:100%;border-radius:6px}
 #who b{color:#ffb070;font-size:20px;display:block}#who{min-height:52px}#go{font:700 22px "Alegreya Sans",sans-serif;min-height:60px;border:0;border-radius:10px;background:#ff8a4c;color:#1c0d06;cursor:pointer}
 #rec{color:#b9c4b0;font-size:15.5px}#quit{position:absolute;left:58.5%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);font:700 15px "Alegreya Sans",sans-serif;min-height:44px;padding:0 14px;background:rgba(12,18,18,.8);color:#f0e7d2;border:2px solid #e8ddc4;border-radius:22px}#quit[hidden]{display:none}
+@media(min-aspect-ratio:115/100){#home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto auto auto 1fr;gap:10px 28px;background:linear-gradient(90deg,rgba(5,8,12,.5),rgba(5,8,12,.9) 55%);padding:12px max(24px,env(safe-area-inset-right)) 12px max(24px,env(safe-area-inset-left))}#home>*{grid-column:2;margin:0;max-width:560px}#home h1{grid-column:1;grid-row:1/-1;align-self:center;justify-self:center;font-size:clamp(44px,9.5vw,110px)}#who{grid-row:2;min-height:0}#row{grid-row:3}#go{grid-row:4;min-height:54px}#rec{grid-row:5}#quit{left:auto;right:116px;transform:none}#row canvas{max-height:24vh;object-fit:contain}}
 :focus-visible{outline:3px solid #ffe7b0;outline-offset:2px}#game:focus-visible{outline:none}
 </style></head><body>
 <div id="stage"><canvas id="game" tabindex="0" role="application" aria-label="Beyond Wilderness. Arrow keys walk, space hits, L casts, K dodges, E uses, Q hears a story, M opens the map"></canvas>
@@ -25,8 +26,8 @@ const $=i=>document.getElementById(i),C=[['lost','The Lost One','No class yet. T
 let w='lost';try{const v=localStorage.getItem('bw-who');if(C.some(c=>c[0]===v))w=v}catch{}
 $('row').innerHTML=C.map(c=>`<button data-w="${c[0]}" aria-label="${c[1]}"><canvas width="300" height="300"></canvas></button>`).join('');$('row').querySelectorAll('button').forEach(b=>heroFrame(b.firstChild.getContext('2d'),b.dataset.w,0));
 const game=window.game=startPreview($('game'),{hero:()=>w,onSave:()=>show()});
-function show(){const c=C.find(c=>c[0]===w);$('who').innerHTML=`<b>${c[1]}</b>${c[2]}`;$('row').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));const s=window.game?game.state.save:{seeds:[],found:[],rank:0};$('rec').textContent=s.seeds.length||s.found.length||s.rank?`Seeds ${s.seeds.length}. Spell mixes ${s.found.length} of 4.${s.rank&&HUNTERS[s.h]?` ${HUNTERS[s.h].n} still has ${s.loot} of your wood.`:''}`:'Hold your phone upright. Left thumb walks, right thumb fights.'}
+function show(){const c=C.find(c=>c[0]===w);$('who').innerHTML=`<b>${c[1]}</b>${c[2]}`;$('row').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));const s=window.game?game.state.save:{seeds:[],found:[],rank:0};$('rec').textContent=s.seeds.length||s.found.length||s.rank?`Seeds ${s.seeds.length}. Spell mixes ${s.found.length} of 4.${s.rank&&HUNTERS[s.h]?` ${HUNTERS[s.h].n} still has ${s.loot} of your wood.`:''}`:'Turn your phone sideways. Left thumb walks, right thumb fights.'}
 show();$('row').onclick=e=>{const b=e.target.closest('button');if(!b)return;w=b.dataset.w;try{localStorage.setItem('bw-who',w)}catch{}show();game.redraw()};
-const play=v=>{$('home').hidden=v;$('quit').hidden=!v;game.play(v);show();$(v?'game':'go').focus({preventScroll:true})};$('go').onclick=()=>play(true);$('quit').onclick=()=>play(false);addEventListener('keydown',e=>{if(e.key==='Escape')play(false)});
+const play=v=>{$('home').hidden=v;$('quit').hidden=!v;game.play(v);show();$(v?'game':'go').focus({preventScroll:true})};$('go').onclick=()=>{play(true);if(matchMedia('(pointer:coarse)').matches){try{const f=document.documentElement.requestFullscreen;if(f)f.call(document.documentElement).then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch{}}};$('quit').onclick=()=>{play(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};addEventListener('keydown',e=>{if(e.key==='Escape')play(false)});
 }
 </script></body></html>
